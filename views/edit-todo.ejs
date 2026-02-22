@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Todo</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <span>Todo List</span>
+        </div>
+        <div class="top-bar-center">
+            Edit Todo Private
+        </div>
+        <div class="top-bar-right">
+            <span>Share</span>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-section">
+                <div class="sidebar-item sidebar-header">
+                    <span class="sidebar-icon">📋</span>
+                    <span class="sidebar-text">Todo List</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <a href="/#add" class="sidebar-item">
+                    <span class="sidebar-icon">➕</span>
+                    <span class="sidebar-text">Add New Task</span>
+                </a>
+                <a href="/" class="sidebar-item active">
+                    <span class="sidebar-icon">📝</span>
+                    <span class="sidebar-text">All Tasks</span>
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>Edit Todo</h1>
+                <p class="subtitle">Update your task information</p>
+            </header>
+
+            <div class="form-container">
+            <h3>Update Todo #<%= todo.id %></h3>
+            <form action="/update-todo/<%= todo.id %>" method="POST">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="title">Todo Title <span>*</span></label>
+                        <input type="text" id="title" name="title" value="<%= todo.title %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="priority">Priority <span>*</span></label>
+                        <select id="priority" name="priority" required>
+                            <option value="Low" <%=todo.priority==='Low' ? 'selected' : '' %>>Low</option>
+                            <option value="Medium" <%=todo.priority==='Medium' ? 'selected' : '' %>>Medium
+                            </option>
+                            <option value="High" <%=todo.priority==='High' ? 'selected' : '' %>>High</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description"
+                            name="description"><%= todo.description === 'No description' ? '' : todo.description %></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="dueDate">Due Date</label>
+                        <input type="date" id="dueDate" name="dueDate"
+                            value="<%= todo.dueDate === 'No due date' ? '' : todo.dueDate %>">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="status">Status <span>*</span></label>
+                        <select id="status" name="status" required>
+                            <option value="Pending" <%=todo.status==='Pending' ? 'selected' : '' %>>Pending</option>
+                            <option value="In Progress" <%=todo.status==='In Progress' ? 'selected' : '' %>>In
+                                Progress</option>
+                            <option value="Completed" <%=todo.status==='Completed' ? 'selected' : '' %>>Completed
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-add">
+                        Update Todo
+                    </button>
+                    <a href="/" class="btn btn-cancel">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
+</body>
+
+</html>

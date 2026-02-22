@@ -1,0 +1,13 @@
+node_modules/
+package-lock.json
+.DS_Store
+*.log
+npm-debug.log*
+.env
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.zencoder/
+.zenflow/
